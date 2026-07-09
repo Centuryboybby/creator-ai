@@ -1,0 +1,80 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Link from "next/link";
+
+export default function CTA() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-24">
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="
+          relative
+          overflow-hidden
+          rounded-[40px]
+          border
+          border-white/10
+          bg-gradient-to-br
+          from-blue-600/20
+          via-indigo-600/20
+          to-purple-600/20
+          px-8
+          py-24
+          text-center
+          backdrop-blur-xl
+        "
+      >
+
+        {/* Background Glow */}
+
+        <div className="absolute left-0 top-0 h-72 w-72 rounded-full bg-blue-500/20 blur-[120px]" />
+        <div className="absolute right-0 bottom-0 h-72 w-72 rounded-full bg-purple-500/20 blur-[120px]" />
+
+        <div className="relative">
+
+          <h2 className="text-5xl font-black leading-tight md:text-6xl">
+            Ready to Create
+            <br />
+            Viral Content?
+          </h2>
+
+          <p className="mx-auto mt-8 max-w-2xl text-xl text-gray-300">
+            Join creators using AI to write captions, titles,
+            hooks, hashtags and much more.
+          </p>
+
+          <Link
+            href="/signup"
+            className="
+              mt-10
+              inline-flex
+              items-center
+              rounded-2xl
+              bg-gradient-to-r
+              from-blue-500
+              via-indigo-500
+              to-purple-600
+              px-10
+              py-5
+              text-lg
+              font-bold
+              shadow-2xl
+              shadow-blue-500/30
+              transition-all
+              duration-300
+              hover:scale-105
+            "
+          >
+            🚀 Start Creating Free
+          </Link>
+
+        </div>
+
+      </motion.div>
+
+    </section>
+  );
+}
