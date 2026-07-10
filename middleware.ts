@@ -22,10 +22,21 @@ export function middleware(req: NextRequest) {
   const fontSrc = "font-src 'self' https://fonts.gstatic.com";
 
   // In development, avoid sending a CSP header so React/Turbopack can use eval().
-  if (!isDev) {
-    const csp = [defaultSrc, imgSrc, scriptSrc, styleSrc, fontSrc].join('; ');
-    res.headers.set('Content-Security-Policy', csp);
-  }
+ const connectSrc =
+  "connect-src 'self' https://*.supabase.co https://*.supabase.in https://generativelanguage.googleapis.com https://api.stripe.com";
+
+if (!isDev) {
+  const csp = [
+    defaultSrc,
+    imgSrc,
+    scriptSrc,
+    styleSrc,
+    fontSrc,
+    connectSrc,
+  ].join("; ");
+
+  res.headers.set("Content-Security-Policy", csp);
+}
 
   return res;
 }
