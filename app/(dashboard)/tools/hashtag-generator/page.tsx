@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { checkUsage } from "@/lib/checkUsage";
 
 export default function HashtagGenerator() {
   const router = useRouter();
@@ -46,9 +47,18 @@ const deleteHashtag = async (id: number) => {
   }, [router]);
 
   async function generateHashtags() {
+
   if (!topic) return;
 
-  setLoading(true);
+setLoading(true);
+
+const usage = await checkUsage();
+
+if (!usage.allowed) {
+  router.push("/upgrade");
+  setLoading(false);
+  return;
+}
 
   const res = await fetch("/api/hashtag", {
     method: "POST",

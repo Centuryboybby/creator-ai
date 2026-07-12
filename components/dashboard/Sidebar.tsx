@@ -7,11 +7,13 @@ import { usePathname } from "next/navigation";
 const links = [
   { name: "Dashboard", href: "/dashboard", icon: "🏠" },
   { name: "Caption", href: "/tools/caption-generator", icon: "✨" },
+  { name: "Description", href: "/tools/description-generator", icon: "📄" },
   { name: "Title", href: "/tools/title-generator", icon: "🎬" },
+  { name: "Video Ideas", href: "/tools/video-idea-generator", icon: "🎥" },
   { name: "Hook", href: "/tools/hook-generator", icon: "🎣" },
   { name: "Script", href: "/tools/script-generator", icon: "📝" },
   { name: "Hashtag", href: "/tools/hashtag-generator", icon: "#️⃣" },
-  { name: "Description", href: "/tools/description-generator", icon: "📄" },
+  
 
   // Divider
   { name: "Favorites", href: "/favorites", icon: "⭐" },

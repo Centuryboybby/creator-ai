@@ -11,8 +11,11 @@ import { useEffect } from "react";
 import ProjectSelector from "@/components/ProjectSelector";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-
+import { checkUsage } from "@/lib/checkUsage";
 import { useState } from "react";
+
+
+
 export default function CaptionGenerator() {
   const [projectId, setProjectId] = useState("");
   const router = useRouter();
@@ -36,9 +39,18 @@ useEffect(() => {
   const [copied, setCopied] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   async function generateCaption() {
+
     if (!prompt) return;
 
-    setLoading(true);
+setLoading(true);
+
+const usage = await checkUsage();
+
+if (!usage.allowed) {
+  router.push("/upgrade");
+  setLoading(false);
+  return;
+}
 
     const res = await fetch("/api/caption", {
       method: "POST",

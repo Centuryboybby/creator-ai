@@ -25,6 +25,8 @@ type ProjectItem = {
 export default function RealDashboard() {
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [isPremium, setIsPremium] = useState(false);
+  const [remaining, setRemaining] = useState<number | string>("...");
     const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
   const [items, setItems] = useState<ProjectItem[]>([]);
@@ -46,6 +48,39 @@ export default function RealDashboard() {
       .from("project_items")
       .select("*");
 
+      const {
+  data: { user },
+} = await supabase.auth.getUser();
+
+if (user) {
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("is_premium")
+    .eq("id", user.id)
+    .single();
+
+  const premium = profile?.is_premium || false;
+
+  setIsPremium(premium);
+
+  if (premium) {
+    setRemaining("Unlimited");
+  } else {
+    const res = await fetch("/api/usage/status", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: user.id,
+      }),
+    });
+
+    const usage = await res.json();
+
+    setRemaining(usage.remaining);
+  }
+}
     setProjects(projectData || []);
     setItems(itemData || []);
   } finally {
@@ -123,6 +158,20 @@ if (loading) {
             {items.filter((i) => i.favorite).length}
           </h2>
         </div>
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
+
+  <p className="text-gray-400">Plan</p>
+
+<h2 className="mt-3 text-3xl font-black">
+  {isPremium ? "👑 Premium" : "⭐ Free"}
+</h2>
+
+<p className="mt-3 text-gray-400">
+  {isPremium
+    ? "Unlimited AI Generations"
+    : `${remaining} AI generations remaining today`}
+</p>
+</div>
 
       </div>
 

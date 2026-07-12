@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { supabase } from "@/lib/supabase";
+import { checkUsage } from "@/lib/checkUsage";
 import { initClientAnalytics, captureEvent } from "@/lib/analytics";
 type Props = {
   title: string;
@@ -22,12 +25,25 @@ export default function AITool({
 
   const [topic, setTopic] = useState("");
   const [result, setResult] = useState("");
+  const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+
 
   async function generate() {
+
     if (!topic) return;
 
     setLoading(true);
+
+    const usage = await checkUsage();
+
+    if (!usage.allowed) {
+      router.push("/upgrade");
+      setLoading(false);
+      return;
+    }
 
     try {
       const res = await fetch(apiRoute, {
@@ -66,11 +82,26 @@ export default function AITool({
     } finally {
       setLoading(false);
     }
-  }
+}
 
-  useEffect(() => {
-    initClientAnalytics();
-  }, []);
+  async function copyResult() {
+  if (!result) return;
+
+  await navigator.clipboard.writeText(result);
+
+  setCopied(true);
+
+  toast.success("Copied!");
+
+  setTimeout(() => {
+    setCopied(false);
+  }, 2000);
+}
+
+useEffect(() => {
+  initClientAnalytics();
+}, []);
+
 
   return (
     <main className="min-h-screen bg-[#0d1117] text-white p-10">
@@ -101,13 +132,22 @@ export default function AITool({
 
         {result && (
           <div className="mt-10 rounded-2xl border border-gray-700 bg-gray-900 p-6">
-            <h2 className="mb-4 text-2xl font-bold">
-              {resultTitle}
-            </h2>
+            <div className="mb-4 flex items-center justify-between">
+  <h2 className="text-2xl font-bold">
+    {resultTitle}
+  </h2>
 
-            <p className="whitespace-pre-wrap text-gray-300">
-              {result}
-            </p>
+  <button
+    onClick={copyResult}
+    className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-700"
+  >
+    {copied ? "✅ Copied" : "📋 Copy"}
+  </button>
+</div>
+
+<p className="whitespace-pre-wrap text-gray-300">
+  {result}
+</p>
           </div>
         )}
 

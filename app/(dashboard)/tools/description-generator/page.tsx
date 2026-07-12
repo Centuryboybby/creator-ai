@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { checkUsage } from "@/lib/checkUsage";
 
 export default function DescriptionGenerator() {
   const router = useRouter();
@@ -24,9 +25,18 @@ export default function DescriptionGenerator() {
   }, [router]);
 
   async function generateDescription() {
+
   if (!prompt) return;
 
-  setLoading(true);
+setLoading(true);
+
+const usage = await checkUsage();
+
+if (!usage.allowed) {
+  router.push("/upgrade");
+  setLoading(false);
+  return;
+}
 
   const res = await fetch("/api/description", {
     method: "POST",

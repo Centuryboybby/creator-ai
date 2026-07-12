@@ -9,27 +9,49 @@ export async function POST(req: Request) {
     const rl = rateLimit(ip, 30, 60_000);
 
     if (!rl.ok) {
-      return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
+      return Response.json(
+        { error: "Rate limit exceeded" },
+        { status: 429 }
+      );
     }
 
     const response = await generateContent({
       model: "gemini-2.5-flash",
       contents: `
-You are an expert content strategist.
+You are one of the world's best YouTube and social media strategists.
 
-Generate 10 viral video ideas for this topic:
+Generate 10 HIGHLY VIRAL video ideas for the topic below.
 
-${topic}
+For EACH idea, follow this exact format:
+
+## Idea
+(Write a catchy video title.)
+
+**Why it can go viral:**
+(One short sentence.)
+
+**Hook:**
+(The first sentence of the video.)
+
+**Best Platform:**
+(YouTube, Shorts, Instagram Reels, or TikTok.)
 
 Rules:
-- Number the ideas from 1 to 10.
-- Each idea should be short.
+- Generate exactly 10 ideas.
+- Every idea must be unique.
 - Make them highly clickable.
-- Return ONLY the ideas.
+- Optimize for watch time and curiosity.
+- Don't repeat ideas.
+- Return only the ideas.
+
+Topic:
+${topic}
 `,
     });
 
-    return Response.json({ result: response.text });
+    return Response.json({
+      result: response.text,
+    });
   } catch (error) {
     console.error(error);
 

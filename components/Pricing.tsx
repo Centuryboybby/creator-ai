@@ -75,7 +75,7 @@ export default function Pricing() {
           </p>
 
           <h2 className="mt-8 text-5xl font-black">
-            ₹499
+            ₹199
             <span className="text-xl text-gray-300">
               /month
             </span>
