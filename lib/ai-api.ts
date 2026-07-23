@@ -88,6 +88,10 @@ if (
   contents: prompt,
 });
 
+if (!text?.trim()) {
+  throw new Error("AI returned an empty response.");
+}
+
 if (!text || text.trim().length === 0) {
   throw new Error("AI returned an empty response.");
 }
@@ -98,7 +102,10 @@ if (!text || text.trim().length === 0) {
   remaining: usage.remaining,
 });
   } catch (error) {
-    console.error("AI generation failed:", error);
+    console.error("AI generation failed", {
+  user: auth.user.id,
+  error,
+});
     return Response.json({ error: "Failed to generate content." }, { status: 500 });
   }
 }

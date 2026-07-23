@@ -1,23 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+
+
 export default function SignUpPage() {
+  const router = useRouter();
     const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
+const [loading, setLoading] = useState(false);
 
 async function signUp() {
+  setLoading(true);
+
   const { error } = await supabase.auth.signUp({
     email,
     password,
   });
 
+  setLoading(false);
+
   if (error) {
     alert(error.message);
-  } else {
-    alert("🎉 Account created! Check your email to verify your account.");
+    return;
   }
+
+  alert("🎉 Account created! Check your email to verify your account.");
+
+  router.push("/login");
 }
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#0d1117] text-white">
       <div className="w-full max-w-md rounded-2xl border border-gray-700 bg-gray-900 p-8">
@@ -43,9 +56,10 @@ async function signUp() {
 
         <button
   onClick={signUp}
-  className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-3 font-bold"
+  disabled={loading}
+  className="w-full rounded-lg bg-blue-600 p-3 font-semibold hover:bg-blue-700 disabled:opacity-50"
 >
-  Sign Up
+  {loading ? "Creating Account..." : "Create Account"}
 </button>
       </div>
     </main>
