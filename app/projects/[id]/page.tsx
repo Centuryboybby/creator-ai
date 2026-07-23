@@ -3,17 +3,27 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import toast from "react-hot-toast";
+import VideoScriptGenerator from "@/components/project/VideoScriptGenerator";
 import ProjectContentList from "@/components/project/ProjectContentList";
 import EditContentModal from "@/components/project/EditContentModal";
 import ProjectHeader from "@/components/project/ProjectHeader";
-import jsPDF from "jspdf";
 import ProjectSkeleton from "@/components/project/ProjectSkeleton";
 import RecentActivity from "@/components/project/RecentActivity";
 import ExportMenu from "@/components/project/ExportMenu";
 import ProjectStats from "@/components/project/ProjectStats";
 import ContentTabs from "@/components/project/ContentTabs";
 import { supabase } from "@/lib/supabase";
-import ProjectAIWorkspace from "@/components/project/ProjectAIWorkspace";
+import dynamic from "next/dynamic";
+
+const ProjectAIWorkspace = dynamic(
+  () => import("@/components/project/ProjectAIWorkspace"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-60 animate-pulse rounded-3xl bg-white/5" />
+    ),
+  }
+);
 
 type Project = {
   id: string;
@@ -130,7 +140,8 @@ export default function ProjectPage() {
     );
   }
 
-  function exportPDF() {
+  async function exportPDF() {
+  const { default: jsPDF } = await import("jspdf");
     const doc = new jsPDF();
 
     doc.setFontSize(22);
@@ -217,9 +228,10 @@ export default function ProjectPage() {
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="mx-auto max-w-7xl px-6 py-8 md:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:px-8">
         <ProjectHeader
-          projectName={project?.name || "Untitled Project"}
+  projectId={id}
+  projectName={project?.name || "Untitled Project"}
           createdAt={
             project
               ? new Date(project.created_at).toLocaleDateString()
@@ -231,15 +243,23 @@ export default function ProjectPage() {
 
         <ProjectAIWorkspace projectId={id} onContentCreated={loadProject} />
 
+        <div className="mt-6">
+  <VideoScriptGenerator />
+</div>
+
+        <div className="my-10" />
+
         <ProjectStats items={items} />
+
+        <div className="my-10" />
 
         <ContentTabs active={activeTab} setActive={setActiveTab} />
 
         <div className="mt-10 space-y-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <h2 className="text-3xl font-bold">AI Content</h2>
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <h2 className="text-2xl font-bold sm:text-3xl">AI Content</h2>
             <p className="text-sm text-gray-400">
-              Showing {items.length} items.
+              Latest AI Generations
             </p>
           </div>
 
@@ -265,7 +285,7 @@ export default function ProjectPage() {
             onSave={saveEdit}
           />
 
-          <section className="mt-14">
+          <section className="mt-10">
             <RecentActivity items={items} />
           </section>
         </div>

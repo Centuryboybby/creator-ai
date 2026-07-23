@@ -6,6 +6,9 @@ import Link from "next/link";
 export default function CTA() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-24">
+      <div className="mb-5 inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+  🚀 Join CreatorAI Today
+</div>
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -36,9 +39,9 @@ export default function CTA() {
         <div className="relative">
 
           <h2 className="text-5xl font-black leading-tight md:text-6xl">
-            Ready to Create
+            Ready to Supercharge
             <br />
-            Viral Content?
+            Your Content?
           </h2>
 
           <p className="mx-auto mt-8 max-w-2xl text-xl text-gray-300">
@@ -65,11 +68,14 @@ export default function CTA() {
               shadow-blue-500/30
               transition-all
               duration-300
-              hover:scale-105
+              hover:scale-hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.45)]
             "
           >
             🚀 Start Creating Free
           </Link>
+          <p className="mt-6 text-sm text-gray-400">
+  ⭐ Free to start • No credit card required
+</p>
 
         </div>
 

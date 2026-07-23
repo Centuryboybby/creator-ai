@@ -1,9 +1,7 @@
-import { supabase } from "@/lib/supabase";
+import { authenticatedJson } from "@/lib/authenticated-fetch";
 
-
-
-const RAZORPAY_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
-const RAZORPAY_SCRIPT_ID = 'razorpay-checkout-script';
+const RAZORPAY_SCRIPT_URL = "https://checkout.razorpay.com/v1/checkout.js";
+const RAZORPAY_SCRIPT_ID = "razorpay-checkout-script";
 
 interface RazorpayResponse {
   razorpay_payment_id: string;
@@ -19,9 +17,7 @@ interface RazorpayOptions {
   description: string;
   order_id: string;
   handler: (response: RazorpayResponse) => void;
-  modal?: {
-    ondismiss?: () => void;
-  };
+  modal?: { ondismiss?: () => void };
 }
 
 interface RazorpayInstance {
@@ -39,8 +35,8 @@ declare global {
 }
 
 async function loadRazorpayScript(): Promise<void> {
-  if (typeof window === 'undefined') {
-    throw new Error('Razorpay checkout can only be used in the browser.');
+  if (typeof window === "undefined") {
+    throw new Error("Razorpay checkout can only be used in the browser.");
   }
 
   if (window.Razorpay) {
@@ -51,113 +47,81 @@ async function loadRazorpayScript(): Promise<void> {
 
   if (existingScript) {
     await new Promise<void>((resolve, reject) => {
-      existingScript.addEventListener('load', () => resolve(), { once: true });
-      existingScript.addEventListener('error', () => reject(new Error('Failed to load Razorpay checkout script.')), {
-        once: true,
-      });
-
-      if (window.Razorpay) {
-        resolve();
-      }
+      existingScript.addEventListener(
+  "load",
+  () => resolve(),
+  { once: true }
+);
+      existingScript.addEventListener(
+        "error",
+        () => reject(new Error("Failed to load Razorpay checkout script.")),
+        { once: true },
+      );
     });
-
     return;
   }
 
   await new Promise<void>((resolve, reject) => {
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.id = RAZORPAY_SCRIPT_ID;
     script.src = RAZORPAY_SCRIPT_URL;
     script.async = true;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Failed to load Razorpay checkout script.'));
-
+    script.onerror = () => reject(new Error("Failed to load Razorpay checkout script."));
     document.body.appendChild(script);
   });
 }
 
-export async function openRazorpayCheckout(amount: number): Promise<void> {
-  if (!Number.isFinite(amount) || amount <= 0) {
-    throw new Error('A valid positive amount is required.');
-  }
-
-  const response = await fetch('/api/razorpay/create-order', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ amount }),
-  });
-
-  const data = (await response.json()) as {
+export async function openRazorpayCheckout(): Promise<void> {
+  const { response, data } = await authenticatedJson<{
     orderId?: string;
     amount?: number;
     currency?: string;
     key?: string;
     error?: string;
-  };
+  }>("/api/razorpay/create-order");
 
-  const { orderId, amount: orderAmount, currency, key, error } = data;
+  const { orderId, amount, currency, key, error } = data ?? {};
 
-  if (!response.ok || !orderId || !key) {
-    throw new Error(error ?? 'Unable to initialize Razorpay checkout.');
+  if (!response.ok || !orderId || !amount || !key) {
+    throw new Error(error ?? "Unable to initialize Razorpay checkout.");
   }
 
   await loadRazorpayScript();
 
   if (!window.Razorpay) {
-    throw new Error('Razorpay checkout is not available.');
+    throw new Error("Razorpay checkout is not available.");
   }
-
-  const Razorpay = window.Razorpay;
 
   return new Promise<void>((resolve, reject) => {
-    const razorpay = new Razorpay({
+    const razorpay = new window.Razorpay!({
       key,
-      amount: orderAmount ?? amount,
-      currency: currency ?? 'INR',
-      name: 'Creator AI',
-      description: 'Secure payment',
+      amount,
+      currency: currency ?? "INR",
+      name: "CreatorAI",
+      description: "CreatorAI Premium — monthly plan",
       order_id: orderId,
-      handler: async (response) => {
-  try {
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+      handler: async (checkoutResponse) => {
+        try {
+          const { response: verify, data: result } = await authenticatedJson<{
+            success?: boolean;
+            error?: string;
+          }>("/api/razorpay/verify-payment", checkoutResponse);
 
-    if (!user) {
-      throw new Error("User not logged in.");
-    }
+          if (!verify.ok || !result?.success) {
+            throw new Error(result?.error ?? "Payment verification failed.");
+          }
 
-    const verify = await fetch("/api/razorpay/verify-payment", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+          resolve();
+        } catch (error) {
+          reject(error);
+        }
       },
-      body: JSON.stringify({
-        razorpay_payment_id: response.razorpay_payment_id,
-        razorpay_order_id: response.razorpay_order_id,
-        razorpay_signature: response.razorpay_signature,
-        userId: user.id,
-      }),
+      modal: {
+        ondismiss: () => reject(new Error("Payment was cancelled.")),
+      },
     });
 
-    const result = await verify.json();
-
-    if (!verify.ok || !result.success) {
-      throw new Error(result.error || "Payment verification failed.");
-    }
-
-    resolve();
-  } catch (err) {
-    reject(err);
-  }
-},
-modal: {
-  ondismiss: () => reject(new Error("Payment was cancelled.")),
-},
-});
-
-razorpay.open();
-});
+    razorpay.open();
+  });
 }

@@ -1,63 +1,18 @@
-import { generateContent } from "@/lib/ai";
-import { rateLimit } from "@/lib/middleware";
+import { getString, runGeneration } from "@/lib/ai-api";
+import { requireApiUser } from "@/lib/server-auth";
 
-export async function POST(req: Request) {
+export async function POST(request: Request) {
   try {
-    const {
-  prompt,
-  tone,
-  platform,
-  length,
-} = await req.json();
+    const body = await request.json();
+    const content = getString(body.prompt ?? body.topic);
+    const platform = getString(body.platform, 80) || "social media";
+    const tone = getString(body.tone, 80) || "engaging";
 
-    const ip = req.headers.get("x-forwarded-for") || "anonymous";
-    const rl = rateLimit(ip, 30, 60_000);
-
-    if (!rl.ok) {
-      return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
-    }
-    const response = await generateContent({
-      model: "gemini-2.5-flash",
-      contents: `
-You are CreatorAI Pro.
-
-You are one of the world's best viral content strategists.
-
-Your responses should feel premium, creative, highly engaging, and ready to post without editing.
-
-Never sound robotic.
-
-Always optimize for engagement, retention, curiosity, and conversions.
-
-Generate content that feels like it was written by a top creator with millions of followers.
-
-Generate ONE catchy, clickable title.
-
-Rules:
-- Maximum 70 characters.
-- Make it engaging.
-- Don't use quotation marks.
-- Return ONLY the title.
-
-Platform: ${platform}
-
-Tone: ${tone}
-
-Length: ${length}
-
-Topic:
-${prompt}
-`,
+    return runGeneration(request, {
+      responseKey: "title",
+      prompt: `You are CreatorAI Pro. Generate one clickable ${platform} title in a ${tone} tone. Keep it under 70 characters, do not use quotation marks, and return only the title.\n\nCreator brief:\n<content>\n${content}\n</content>`,
     });
-
-    return Response.json({ title: response.text });
-
-  } catch (error) {
-    console.error(error);
-
-    return Response.json(
-      { error: "Failed to generate title." },
-      { status: 500 }
-    );
+  } catch {
+    return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 }

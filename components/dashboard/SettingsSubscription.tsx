@@ -15,7 +15,7 @@ export default function SettingsSubscription() {
     setIsUpgrading(true);
 
     try {
-      await openRazorpayCheckout(PREMIUM_AMOUNT);
+      await openRazorpayCheckout();
       toast.success("Premium Activated 🎉");
     } catch {
       toast.error("Payment failed");

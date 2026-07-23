@@ -32,22 +32,27 @@ export default function FAQ() {
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-24">
+      <div className="mb-4 inline-flex rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">
+  ❓ FAQ
+</div>
       <div className="mb-16 text-center">
         <h2 className="text-4xl font-black">
-          Frequently Asked Questions
+          Questions? We've Got Answers 💬
         </h2>
 
         <p className="mt-4 text-gray-400">
-          Everything you need to know.
-        </p>
+Everything you need to know before getting started with CreatorAI.        </p>
       </div>
 
       <div className="space-y-5">
         {faqs.map((faq, index) => (
           <motion.div
             key={faq.question}
-            whileHover={{ scale: 1.01 }}
-            className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl"
+            whileHover={{
+  y: -3,
+  scale: 1.01,
+}}
+            className="overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl transition-all hover:border-blue-400/30 hover:shadow-xl hover:shadow-blue-500/20"
           >
             <button
               onClick={() =>

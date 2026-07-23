@@ -1,6 +1,6 @@
 import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 
@@ -9,14 +9,52 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const geist = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "CreatorAI",
-  description: "AI-powered content creation workspace",
+  metadataBase: new URL("https://creator-ai.vercel.app"), // change later if needed
+
+  title: {
+    default: "CreatorAI",
+    template: "%s | CreatorAI",
+  },
+
+  description:
+    "Generate YouTube scripts, titles, descriptions, hashtags, captions and AI content in seconds with CreatorAI.",
+
+  keywords: [
+    "AI",
+    "YouTube AI",
+    "Script Generator",
+    "Content Creator",
+    "CreatorAI",
+    "AI Caption Generator",
+    "YouTube SEO",
+    "Hashtag Generator",
+  ],
+
+  authors: [{ name: "CreatorAI" }],
+
+  creator: "CreatorAI",
+
+  openGraph: {
+    title: "CreatorAI",
+    description:
+      "AI-powered content creation workspace for YouTube creators.",
+    siteName: "CreatorAI",
+    type: "website",
+    locale: "en_US",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "CreatorAI",
+    description:
+      "Generate YouTube content with AI in seconds.",
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body>
   <AuthProvider>

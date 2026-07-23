@@ -1,73 +1,42 @@
-import { NextResponse } from "next/server";
-import crypto from "crypto";
-import { createClient } from "@supabase/supabase-js";
+import { activatePremiumPayment, verifyCheckoutSignature } from "@/lib/payments";
+import { requireApiUser } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+function getRequiredString(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
-export async function POST(req: Request) {
+export async function POST(request: Request) {
+  const auth = await requireApiUser(request);
+
+  if ("response" in auth) {
+    return auth.response;
+  }
+
   try {
-    const {
-      razorpay_payment_id,
-      razorpay_order_id,
-      razorpay_signature,
-      userId,
-    } = await req.json();
+    const body = await request.json();
+    const orderId = getRequiredString(body.razorpay_order_id);
+    const paymentId = getRequiredString(body.razorpay_payment_id);
+    const signature = getRequiredString(body.razorpay_signature);
 
-    if (
-      !razorpay_payment_id ||
-      !razorpay_order_id ||
-      !razorpay_signature ||
-      !userId
-    ) {
-      return NextResponse.json(
-        { error: "Missing required fields." },
-        { status: 400 }
-      );
+    if (!orderId || !paymentId || !signature) {
+      return Response.json({ error: "Missing payment confirmation fields." }, { status: 400 });
     }
 
-    const expectedSignature = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
-      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-      .digest("hex");
-
-    if (expectedSignature !== razorpay_signature) {
-      return NextResponse.json(
-        { error: "Payment verification failed." },
-        { status: 400 }
-      );
+    if (!verifyCheckoutSignature({ orderId, paymentId, signature })) {
+      return Response.json({ error: "Payment verification failed." }, { status: 400 });
     }
 
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        is_premium: true,
-      })
-      .eq("id", userId);
-
-    if (error) {
-      console.error(error);
-
-      return NextResponse.json(
-        { error: "Failed to update premium status." },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      premium: true,
+    await activatePremiumPayment({
+      orderId,
+      paymentId,
+      userId: auth.user.id,
     });
-  } catch (err) {
-    console.error(err);
 
-    return NextResponse.json(
-      { error: "Internal server error." },
-      { status: 500 }
-    );
+    return Response.json({ success: true, premium: true });
+  } catch (error) {
+    console.error("Razorpay payment verification failed:", error);
+    return Response.json({ error: "Unable to confirm payment." }, { status: 500 });
   }
 }

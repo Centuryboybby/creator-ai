@@ -1,18 +1,27 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { openRazorpayCheckout } from "@/lib/razorpay";
 
 export default function UpgradePage() {
   const router = useRouter();
+const [loading, setLoading] = useState(false);
 
   async function handleUpgrade() {
-    try {
-      await openRazorpayCheckout(19900); // ₹199 in paise
-    } catch (err) {
-      console.error(err);
-    }
+  try {
+    setLoading(true);
+
+    await openRazorpayCheckout();
+
+    router.refresh();
+    router.push("/dashboard");
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <main className="min-h-screen bg-[#0d1117] flex items-center justify-center px-6">
@@ -23,7 +32,7 @@ export default function UpgradePage() {
         </h1>
 
         <p className="text-center text-gray-400 mt-4 text-lg">
-          Create unlimited AI content without restrictions.
+          Everything you need to create professional AI content without daily limits.
         </p>
 
         <div className="mt-10 space-y-4">
@@ -41,25 +50,29 @@ export default function UpgradePage() {
 
         <div className="mt-10 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-center">
 
+<div className="mb-4 flex justify-center">
+  <span className="rounded-full bg-yellow-500 px-4 py-1 text-sm font-bold text-black">
+    ⭐ MOST POPULAR
+  </span>
+</div>
           <p className="text-lg text-white/80">
             Premium Plan
           </p>
 
           <h2 className="text-5xl font-black mt-2">
-            ₹199
+            ₹199<span className="text-2xl font-medium text-white/70">/month</span>
           </h2>
 
           <p className="text-white/80">
-            per-month
           </p>
 
           <button
-            onClick={handleUpgrade}
-            className="mt-8 w-full rounded-xl bg-white py-4 text-lg font-bold text-black hover:scale-105 transition"
-          >
-            Upgrade Now 🚀
-          </button>
-
+  disabled={loading}
+  onClick={handleUpgrade}
+  className="mt-8 w-full rounded-xl bg-white py-4 text-lg font-bold text-black transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {loading ? "Opening Razorpay..." : "Upgrade Now 🚀"}
+</button>
           <button
             onClick={() => router.push("/dashboard")}
             className="mt-4 w-full rounded-xl border border-white/30 py-3 text-white"
@@ -76,6 +89,10 @@ export default function UpgradePage() {
           <span>⚡ Instant Access</span>
 
           <span>💎 Premium</span>
+
+          <p className="mt-6 text-center text-sm text-gray-500">
+  Cancel anytime • Instant activation • Secure Razorpay checkout
+</p>
 
         </div>
 

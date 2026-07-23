@@ -15,7 +15,7 @@ export default function Home() {
       <ScrollProgress />
       <Navbar />
       <Hero />
-      <DashboardPreview />
+      {/* <DashboardPreview /> */}
       <Features />
       <Testimonials />
       <Pricing />

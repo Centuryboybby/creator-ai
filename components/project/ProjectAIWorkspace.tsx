@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import toast from "react-hot-toast";
+import { authenticatedJson } from "@/lib/authenticated-fetch";
 
 type Props = {
   projectId: string;
@@ -33,20 +34,17 @@ export default function ProjectAIWorkspace({
     try {
       const endpoint = `/api/${type}`;
 
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          prompt,
-          tone,
-          platform,
-          length,
-        }),
-      });
-
-      const data = await res.json();
+      const { response: res, data } = await authenticatedJson<{
+        caption?: string;
+        description?: string;
+        hashtag?: string;
+        hashtags?: string;
+        hook?: string;
+        result?: string;
+        script?: string;
+        title?: string;
+        error?: string;
+      }>(endpoint, { prompt, tone, platform, length });
 
       if (!res.ok) {
         const message = data?.error || "Failed to generate AI content.";
@@ -56,11 +54,13 @@ export default function ProjectAIWorkspace({
       }
 
       const content =
-        data.caption ||
-        data.hook ||
-        data.script ||
-        data.title ||
-        data.hashtags;
+  data?.caption ||
+  data?.hook ||
+  data?.script ||
+  data?.title ||
+  data?.hashtags ||
+  data?.description ||
+  data?.result;
 
       if (!content) {
         toast.error("No AI response received.");

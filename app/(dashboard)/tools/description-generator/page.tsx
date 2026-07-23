@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { checkUsage } from "@/lib/checkUsage";
-
+import toast from "react-hot-toast";
 export default function DescriptionGenerator() {
   const router = useRouter();
 
@@ -38,11 +38,16 @@ if (!usage.allowed) {
   return;
 }
 
+const {
+  data: { session },
+} = await supabase.auth.getSession();
+
   const res = await fetch("/api/description", {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
-    },
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${session?.access_token}`,
+},
     body: JSON.stringify({
       prompt,
     }),
@@ -74,6 +79,11 @@ if (user) {
 }
 
 setLoading(false);
+}
+
+async function copyDescription() {
+  await navigator.clipboard.writeText(description);
+  toast.success("Copied!");
 }
 
   return (
@@ -112,6 +122,30 @@ setLoading(false);
             <p className="whitespace-pre-wrap text-gray-300">
               {description}
             </p>
+            <div className="mt-5 flex gap-3">
+
+  <button
+    onClick={copyDescription}
+    className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
+  >
+    📋 Copy
+  </button>
+
+  <button
+    onClick={() => toast.success("Added to Favorites ⭐")}
+    className="rounded-lg bg-pink-600 px-4 py-2 hover:bg-pink-700"
+  >
+    ❤️ Favorite
+  </button>
+
+  <button
+    onClick={() => setDescription("")}
+    className="rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
+  >
+    🗑 Delete
+  </button>
+
+</div>
           </div>
         )}
 

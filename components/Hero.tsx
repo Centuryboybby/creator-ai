@@ -1,15 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import HeroPreview from "./HeroPreview";
 import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[90vh] items-center overflow-hidden px-6 py-24">
+    <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-gradient-to-br from-slate-100 via-blue-50 to-violet-100 px-6 py-24 dark:from-[#0b1120] dark:via-[#111827] dark:to-[#0f172a]">
 
       {/* Background Glow */}
       <div className="absolute left-10 top-10 h-72 w-72 rounded-full bg-blue-500/10 blur-[120px]" />
-      <div className="absolute right-10 top-20 h-96 w-96 rounded-full bg-purple-500/10 blur-[140px]" />
+      <div className="absolute right-10 top-20 h-96 w-96 rounded-full bg-purple-500/6 dark:bg-purple-500/10 blur-[140px]" />
 
       <div className="relative mx-auto flex max-w-7xl flex-col items-center text-center">
 <div className="mb-8 flex flex-wrap justify-center gap-3">
@@ -23,7 +24,7 @@ export default function Hero() {
   ].map((tool) => (
     <span
       key={tool}
-      className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-300 backdrop-blur-xl"
+      className="rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
     >
       {tool}
     </span>
@@ -55,7 +56,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="mt-8 max-w-2xl text-xl text-gray-400"
+          className="mt-8 max-w-2xl text-xl text-slate-600 dark:text-gray-400"
         >
           Generate captions, titles, hashtags, hooks and content ideas
           with AI in seconds.
@@ -77,7 +78,7 @@ export default function Hero() {
 
           <Link
             href="/dashboard"
-            className="rounded-2xl border border-white/10 bg-white/5 px-8 py-4 font-bold backdrop-blur-xl transition hover:border-blue-400"
+            className="rounded-2xl border border-slate-300 bg-white/80 px-8 py-4 font-bold text-slate-800 shadow-md backdrop-blur-xl transition hover:scale-105 hover:border-blue-400 dark:border-white/10 dark:bg-white/5 dark:text-white"
           >
             Dashboard →
           </Link>
@@ -85,13 +86,31 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-8 text-gray-500"
-        >
-          ⭐⭐⭐⭐⭐ Trusted by creators building faster with AI
-        </motion.div>
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ delay: 0.5 }}
+  className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4"
+>
+  {[
+    { value: "6+", label: "AI Tools" },
+    { value: "24/7", label: "Available" },
+    { value: "<3s", label: "Generation" },
+    { value: "100%", label: "Secure" },
+  ].map((item) => (
+    <div
+      key={item.label}
+      className="rounded-2xl border border-slate-300 bg-white/80 px-6 py-5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
+    >
+      <h3 className="text-2xl font-black text-blue-400">
+        {item.value}
+      </h3>
+
+      <p className="mt-1 text-sm text-slate-600 dark:text-gray-400">
+        {item.label}
+      </p>
+    </div>
+  ))}
+</motion.div>
 
       </div>
 

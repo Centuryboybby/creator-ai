@@ -1,42 +1,31 @@
 import { GoogleGenAI } from "@google/genai";
 import { validateEnv } from "./env";
 
-validateEnv();
+let ai: GoogleGenAI | null = null;
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY!,
-});
+function getAI() {
+  validateEnv();
 
-async function moderateOutput(text: string) {
-  // Lightweight placeholder moderation. Replace with real moderation API.
-  const banned = ["sex", "bomb", "kill"];
+  ai ??= new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY!,
+  });
 
-  const lowered = text.toLowerCase();
-
-  for (const word of banned) {
-    if (lowered.includes(word)) {
-      return { safe: false, reason: `Contains banned term: ${word}` };
-    }
-  }
-
-  return { safe: true };
+  return ai;
 }
 
 export async function generateContent(opts: { model: string; contents: string }) {
-  const response = await ai.models.generateContent({
+  const response = await getAI().models.generateContent({
     model: opts.model,
     contents: opts.contents,
   });
 
-  const text = (response as any).text || "";
+  const text = response.text?.trim() ?? "";
 
-  const mod = await moderateOutput(text);
-
-  if (!mod.safe) {
-    throw new Error("Content flagged by moderation: " + mod.reason);
+  if (!text) {
+    throw new Error("The AI provider returned no text.");
   }
 
   return { text };
 }
 
-export { ai };
+export { getAI as ai };

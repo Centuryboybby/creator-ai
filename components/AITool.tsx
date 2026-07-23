@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { supabase } from "@/lib/supabase";
+import { authenticatedJson } from "@/lib/authenticated-fetch";
 import { checkUsage } from "@/lib/checkUsage";
 import { initClientAnalytics, captureEvent } from "@/lib/analytics";
 type Props = {
@@ -46,15 +46,9 @@ export default function AITool({
     }
 
     try {
-      const res = await fetch(apiRoute, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ topic }),
-      });
-
-      const data = await res.json();
+      const { response: res, data } = await authenticatedJson<
+        Record<string, string | undefined>
+      >(apiRoute, { topic });
 
       if (!res.ok) {
         toast.error(data?.error || "Failed to generate content.");
@@ -62,16 +56,16 @@ export default function AITool({
       }
 
       setResult(
-        data.result ||
-        data.ideas ||
-        data.hooks ||
-        data.caption ||
-        data.title ||
-        data.description ||
-        data.script ||
-        data.hashtags ||
-        ""
-      );
+  data?.result ||
+  data?.ideas ||
+  data?.hooks ||
+  data?.caption ||
+  data?.title ||
+  data?.description ||
+  data?.script ||
+  data?.hashtags ||
+  ""
+);
 
       try {
         captureEvent("ai_generated", { apiRoute });
@@ -125,8 +119,7 @@ useEffect(() => {
         <button
           onClick={generate}
           disabled={loading}
-          className="mt-8 rounded-xl bg-blue-600 px-8 py-4 font-bold disabled:opacity-50"
-        >
+className="mt-8 rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 px-8 py-4 font-bold text-white shadow-xl shadow-blue-500/30 transition-all duration-200 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/40 disabled:opacity-50"        >
           {loading ? "Generating..." : buttonText}
         </button>
 

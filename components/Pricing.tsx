@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function Pricing() {
   return (
@@ -8,11 +9,14 @@ export default function Pricing() {
       id="pricing"
       className="mx-auto max-w-7xl px-6 py-24"
     >
+      <div className="mb-4 inline-flex rounded-full border border-purple-500/20 bg-purple-500/10 px-4 py-2 text-sm text-purple-300">
+  💎 Pricing
+</div>
       <div className="mb-16 text-center">
 
         <h2 className="text-4xl font-black">
-          Simple Pricing 💎
-        </h2>
+        Choose the Perfect Plan 🚀        
+</h2>
 
         <p className="mt-4 text-gray-400">
           Start free. Upgrade whenever you're ready.
@@ -25,7 +29,10 @@ export default function Pricing() {
         {/* FREE */}
 
         <motion.div
-          whileHover={{ y: -8 }}
+          whileHover={{
+  y: -10,
+  scale: 1.03,
+}}
           className="rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-xl"
         >
 
@@ -52,14 +59,22 @@ export default function Pricing() {
             <li>✅ Basic AI</li>
 
           </ul>
+          <Link
+  href="/signup"
+  className="mt-10 block rounded-2xl border border-white/10 py-3 text-center font-semibold transition hover:border-blue-500 hover:bg-white/10"
+>
+  Get Started
+</Link>
 
         </motion.div>
 
         {/* PRO */}
 
         <motion.div
-          whileHover={{ y: -8 }}
-          className="rounded-3xl border border-blue-500 bg-gradient-to-br from-blue-600/20 to-purple-600/20 p-10 backdrop-blur-xl shadow-2xl shadow-blue-500/20"
+whileHover={{
+  y: -10,
+  scale: 1.03,
+}}          className="rounded-3xl border border-blue-500 bg-gradient-to-br from-blue-600/20 to-purple-600/20 p-10 backdrop-blur-xl shadow-2xl shadow-blue-500/20"
         >
 
           <span className="rounded-full bg-blue-500 px-4 py-2 text-sm font-bold">
@@ -94,6 +109,12 @@ export default function Pricing() {
             <li>🚀 Future Updates Included</li>
 
           </ul>
+          <Link
+  href="/upgrade"
+  className="mt-10 block rounded-2xl bg-gradient-to-r from-blue-500 to-purple-600 py-3 text-center font-bold transition hover:scale-105 hover:shadow-xl hover:shadow-blue-500/30"
+>
+  Upgrade to Pro
+</Link>
 
         </motion.div>
 

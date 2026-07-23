@@ -30,7 +30,7 @@ export default function ContactPage() {
             </h2>
 
             <p>
-              rb961654@gmail.com
+              creatoraisupport2@gmail.com
             </p>
           </section>
 

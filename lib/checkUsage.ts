@@ -1,40 +1,38 @@
-import { supabase } from "@/lib/supabase";
+import { authenticatedJson } from "@/lib/authenticated-fetch";
 
 export async function checkUsage() {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  try {
+    const { response, data } = await authenticatedJson<{
+      allowed?: boolean;
+      remaining?: number | "Unlimited";
+      error?: string;
+    }>("/api/usage/status");
 
-  if (!user) {
+    if (!response.ok || !data) {
+      return {
+        allowed: false,
+        status: response.status,
+        message: data?.error ?? "Unable to check your usage.",
+      };
+    }
+
+    if (!data.allowed) {
+      return {
+        allowed: false,
+        status: 403,
+        message: "Daily limit reached. Upgrade to Premium.",
+      };
+    }
+
+    return {
+      allowed: true,
+      remaining: data.remaining,
+    };
+  } catch {
     return {
       allowed: false,
       status: 401,
       message: "Please login first.",
     };
   }
-
-  const response = await fetch("/api/usage/check", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      userId: user.id,
-    }),
-  });
-
-  const result = await response.json();
-
-  if (!result.allowed) {
-    return {
-      allowed: false,
-      status: 403,
-      message: "Daily limit reached. Upgrade to Premium.",
-    };
-  }
-
-  return {
-    allowed: true,
-    remaining: result.remaining,
-  };
 }

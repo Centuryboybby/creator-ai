@@ -56,12 +56,15 @@ export default function Features() {
         viewport={{ once: true }}
         className="mb-16 text-center"
       >
+        <div className="mb-4 inline-flex rounded-full border border-blue-500/20 bg-gradient-to-br from-blue-500/20 to-purple-500/20 px-4 py-2 text-sm text-blue-300">
+  ✨ CreatorAI Features
+</div>
         <h2 className="text-4xl font-black">
-          Everything You Need 🚀
+          Everything You Need to Create Viral Content 🚀
         </h2>
 
         <p className="mt-4 text-gray-400">
-          Powerful AI tools built specifically for content creators.
+          Generate captions, titles, hooks, hashtags and content ideas in seconds using AI.
         </p>
       </motion.div>
 
@@ -81,8 +84,9 @@ export default function Features() {
               }}
               viewport={{ once: true }}
               whileHover={{
-                y: -8,
-                scale: 1.02,
+                 y: -10,
+                 scale: 1.03,
+                rotateX: 2,
               }}
               className="
                 rounded-3xl
@@ -98,7 +102,7 @@ export default function Features() {
                 hover:shadow-blue-500/20
               "
             >
-              <div className="mb-6 inline-flex rounded-2xl bg-blue-500/10 p-4">
+              <div className="mb-6 inline-flex rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 p-4">
                 <Icon className="h-8 w-8 text-blue-400" />
               </div>
 

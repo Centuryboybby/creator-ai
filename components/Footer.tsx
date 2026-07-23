@@ -13,11 +13,27 @@ export default function Footer() {
           </h2>
 
           <p className="mt-2 text-sm text-gray-400">
-            AI tools built for modern content creators.
+            The complete AI workspace for creators, marketers and businesses.
           </p>
         </div>
 
-        <div className="flex gap-8 text-gray-400">
+        <div className="flex flex-wrap justify-center gap-8 text-gray-400">
+
+          <Link href="/privacy" className="hover:text-white transition">
+  Privacy
+</Link>
+
+<Link href="/terms" className="hover:text-white transition">
+  Terms
+</Link>
+
+<Link href="/refund" className="hover:text-white transition">
+  Refund
+</Link>
+
+<Link href="/support" className="hover:text-white transition">
+  Support
+</Link>
 
           <Link href="/" className="hover:text-white transition">
             Home
@@ -36,7 +52,11 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-5 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} CreatorAI. Built with ❤️ by Raju.
+        © {new Date().getFullYear()} CreatorAI. All rights reserved.
+        
+        <p className="mt-2 text-xs text-gray-600">
+  Version 1.0.0
+</p>
       </div>
     </footer>
   );
