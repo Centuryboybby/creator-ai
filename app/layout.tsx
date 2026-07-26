@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -83,6 +84,8 @@ export default function RootLayout({
       },
     }}
   />
+
+  <GoogleAnalytics gaId="G-B0W8J786SS" />
 </body>
     </html>
   );

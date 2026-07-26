@@ -58,8 +58,10 @@ export default function Hero() {
           transition={{ delay: 0.2 }}
           className="mt-8 max-w-2xl text-xl text-slate-600 dark:text-gray-400"
         >
-          Generate captions, titles, hashtags, hooks and content ideas
-          with AI in seconds.
+         Generate captions, titles, hashtags, hooks and viral content ideas with AI.
+
+✨ No credit card required.
+🎁 Free daily generations.
         </motion.p>
 
         <motion.div
@@ -70,20 +72,24 @@ export default function Hero() {
         >
 
           <Link
-            href="/signup"
-            className="rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 px-8 py-4 font-bold shadow-lg transition hover:scale-105"
-          >
-            🚀 Start Free
-          </Link>
+  href="/tools/title-generator"
+  className="rounded-2xl bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 px-8 py-4 font-bold shadow-lg transition hover:scale-105"
+>
+  🚀 Try AI Free
+</Link>
 
           <Link
-            href="/dashboard"
+  href="/signup"
             className="rounded-2xl border border-slate-300 bg-white/80 px-8 py-4 font-bold text-slate-800 shadow-md backdrop-blur-xl transition hover:scale-105 hover:border-blue-400 dark:border-white/10 dark:bg-white/5 dark:text-white"
           >
-            Dashboard →
+            Create Free Account →
           </Link>
 
         </motion.div>
+
+        <p className="mt-4 text-center text-sm text-slate-500 dark:text-gray-400">
+  🎁 Free daily AI generations • Upgrade anytime for Unlimited
+</p>
 
         <motion.div
   initial={{ opacity: 0 }}

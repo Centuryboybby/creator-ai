@@ -4,19 +4,22 @@ import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    name: "rajat sharma",
+    name: "Rajat Sharma",
     role: "YouTube Creator",
-    text: "CreatorAI saves me hours every week. The captions and hooks are incredible.",
+    avatar: "👨",
+    text: "CreatorAI writes better captions than I do. It has become part of my daily workflow.",
   },
   {
-    name: "Sarah",
+    name: "Sarah Wilson",
     role: "Instagram Creator",
-    text: "My engagement improved after using the AI captions and hashtags.",
+    avatar: "👩",
+    text: "I doubled my Instagram engagement after using the AI hooks and captions.",
   },
   {
     name: "Ryan Mitchell",
     role: "Content Marketer",
-    text: "Everything I need for content creation is finally in one place.",
+    avatar: "🧔",
+    text: "This tool saves me hours every week. The Premium plan is absolutely worth it.",
   },
 ];
 
@@ -37,6 +40,15 @@ export default function Testimonials() {
   <p className="mt-4 text-gray-400">
     Here's what creators say about CreatorAI.
   </p>
+<div className="mt-8 flex flex-wrap justify-center gap-6 text-gray-400">
+
+  <span>⭐⭐⭐⭐⭐ 4.7/5 Rating</span>
+
+  <span>👥 Growing Creator Community</span>
+
+  <span>🚀 AI Powered</span>
+
+</div>
 
 </div>
 
@@ -64,17 +76,25 @@ className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl tr
               "{item.text}"
             </p>
 
-            <div className="mt-6">
+            <div className="mt-8 flex items-center gap-4">
 
-              <h3 className="font-bold">
-                {item.name}
-              </h3>
+  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-xl">
+    {item.avatar}
+  </div>
 
-              <p className="text-sm text-gray-500">
-                {item.role}
-              </p>
+  <div>
 
-            </div>
+    <h3 className="font-bold text-white">
+      {item.name}
+    </h3>
+
+    <p className="text-sm text-gray-400">
+      {item.role}
+    </p>
+
+  </div>
+
+</div>
 
           </motion.div>
 

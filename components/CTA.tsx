@@ -10,6 +10,18 @@ export default function CTA() {
   🚀 Join CreatorAI Today
 </div>
 
+<p className="mt-8 text-lg font-semibold text-blue-300">
+🔥 Join creators building content faster every day.
+</p>
+<div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+
+  <span>🔒 Secure Payments</span>
+
+  <span>⚡ Fast AI</span>
+
+  <span>🚫 No Ads for Premium</span>
+
+</div>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -45,8 +57,9 @@ export default function CTA() {
           </h2>
 
           <p className="mx-auto mt-8 max-w-2xl text-xl text-gray-300">
-            Join creators using AI to write captions, titles,
-            hooks, hashtags and much more.
+            Create viral captions, titles, hooks, hashtags and scripts in seconds with AI.
+
+Upgrade anytime to remove ads and unlock unlimited generations.
           </p>
 
           <Link
@@ -68,13 +81,14 @@ export default function CTA() {
               shadow-blue-500/30
               transition-all
               duration-300
-              hover:scale-hover:scale-105 hover:shadow-[0_0_40px_rgba(59,130,246,0.45)]
+              hover:scale-105
+               hover:shadow-[0_0_40px_rgba(59,130,246,0.45)]
             "
           >
-            🚀 Start Creating Free
+            🚀 Try CreatorAI Free
           </Link>
           <p className="mt-6 text-sm text-gray-400">
-  ⭐ Free to start • No credit card required
+  ⭐ Free daily AI generations • Upgrade anytime • Cancel anytime
 </p>
 
         </div>
