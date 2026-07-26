@@ -18,11 +18,11 @@ export function proxy() {
         "object-src 'none'",
         "frame-ancestors 'none'",
         "img-src 'self' data: https:",
-        "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com",
+        "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://pagead2.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com",
-        "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co wss://*.supabase.in https://api.razorpay.com",
-        "frame-src https://checkout.razorpay.com",
+       "connect-src 'self' https://*.supabase.co https://*.supabase.in wss://*.supabase.co wss://*.supabase.in https://api.razorpay.com https://www.google-analytics.com https://pagead2.googlesyndication.com",
+        "frame-src https://checkout.razorpay.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
       ].join("; "),
     );
     response.headers.set(

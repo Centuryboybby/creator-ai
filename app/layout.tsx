@@ -17,7 +17,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://creator-ai.vercel.app"), // change later if needed
+  metadataBase: new URL("https://creator-8qvii71mg-centuryboys.vercel.app"), // change later if needed
 
   title: {
     default: "CreatorAI",
