@@ -2,6 +2,7 @@ import { Toaster } from "react-hot-toast";
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
 import AuthProvider from "@/components/AuthProvider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -69,6 +70,12 @@ export default function RootLayout({
       className={`${geistSans.variable} h-full antialiased`}
     >
       <body>
+        <Script
+  async
+  strategy="afterInteractive"
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7785080662220549"
+  crossOrigin="anonymous"
+/>
   <AuthProvider>
     {children}
   </AuthProvider>
